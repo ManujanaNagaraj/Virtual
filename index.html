@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Instrument System</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Header -->
+        <header>
+            <h1>AI Virtual Instrument System</h1>
+            <p>Select an instrument and play with your hands!</p>
+        </header>
+
+        <main>
+            <!-- Instrument Selector -->
+            <nav class="instrument-selector">
+                <button class="instrument-btn active" data-instrument="drums">Drums</button>
+                <button class="instrument-btn" data-instrument="keyboard">Keyboard</button>
+                <button class="instrument-btn" data-instrument="violin">Violin</button>
+                <button class="instrument-btn" data-instrument="guitar">Guitar</button>
+            </nav>
+
+            <!-- Canvas Area -->
+            <div class="canvas-wrapper">
+                <!-- Hidden camera feed -->
+                <video class="input_video" playsinline></video>
+
+                <!-- Output canvas -->
+                <canvas class="output_canvas" width="1280" height="720"></canvas>
+
+                <div id="loading-spinner" class="loading">
+                    Loading AI Models...
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="start-btn">Start System</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- App Script -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
